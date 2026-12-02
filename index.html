@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ✏️ Cambia "Tu Nombre" por tu nombre en estas dos líneas -->
+<title>Nelson Hermo Carnota</title>
+<meta name="description" content="Página personal de Nelson Hermo Carnota, ingeniero informático: proyectos, actividad en GitHub y contacto.">
+
+<meta name="theme-color" content="#1D4275">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231D4275'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23A3C1E6'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23EEF2F5'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%233A68A6'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%236390CB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+
+<style>
+  :root {
+    --cianotipo: #1D4275;   /* fondo: el azul de una copia al cianotipo */
+    --tinta:     #132E55;   /* sombras del avatar */
+    --papel:     #EEF2F5;   /* texto principal */
+    --niebla:    #A8BCD7;   /* texto secundario */
+    --linea:     rgba(238, 242, 245, 0.18);
+
+    /* niveles de actividad: cuanta más luz, más actividad */
+    --n0: #244C83;
+    --n1: #3A68A6;
+    --n2: #6390CB;
+    --n3: #A3C1E6;
+    --n4: #EEF2F5;
+
+    --ancho: 72rem;
+    --margen: clamp(1.25rem, 5vw, 4rem);
+    --hueco: 6px;
+    --celda: min(2.6rem, calc((100vw - 2 * var(--margen) - 1.75rem - 12 * var(--hueco)) / 13));
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    font-family: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 100%;
+    background: var(--cianotipo);
+    color: var(--papel);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-stretch: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--papel); color: var(--cianotipo); }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--niebla);
+  }
+  a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--papel); }
+  a:focus-visible {
+    outline: 2px solid var(--papel);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .envoltura {
+    max-width: var(--ancho);
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  /* ---------- Portada ---------- */
+
+  .portada {
+    padding-block: clamp(3.5rem, 12vh, 8rem) clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .nombre {
+    margin: 0;
+    font-size: clamp(3.25rem, 15vw, 10.5rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .presenta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 34rem) 1fr;
+    gap: 1.5rem 2.5rem;
+    align-items: start;
+    margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  }
+
+  .avatar {
+    display: block;
+    width: 6.5rem;
+    height: 6.5rem;
+    object-fit: cover;
+    border-radius: 3px;
+    background: var(--tinta);
+    filter: url(#cianotipo);
+  }
+  .presenta.sin-avatar { grid-template-columns: minmax(0, 34rem) 1fr; }
+
+  .bio {
+    margin: 0;
+    font-size: 1.3125rem;
+    line-height: 1.5;
+    max-width: 34rem;
+  }
+
+  .enlaces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-self: end;
+    text-align: right;
+    line-height: 1.9;
+  }
+
+  /* ---------- Secciones ---------- */
+
+  main > section {
+    padding-block: clamp(3rem, 8vw, 5.5rem);
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-stretch: 115%;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .secundario { color: var(--niebla); }
+
+  /* ---------- Actividad ---------- */
+
+  .actividad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem 4rem;
+    align-items: start;
+  }
+  .actividad[hidden] { display: none; }
+
+  .resumen {
+    margin: 0;
+    max-width: 26rem;
+    color: var(--niebla);
+  }
+  .resumen strong { color: var(--papel); font-weight: 600; }
+
+  .mapa {
+    display: grid;
+    grid-template-columns: 1.25rem auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 0.5rem;
+    row-gap: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1;
+    color: var(--niebla);
+  }
+
+  .meses, .cuadricula {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(13, var(--celda));
+    column-gap: var(--hueco);
+  }
+  .meses { grid-row: 1; }
+  .meses span { white-space: nowrap; }
+
+  .dias {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: repeat(7, var(--celda));
+    row-gap: var(--hueco);
+    align-items: center;
+  }
+
+  .cuadricula {
+    grid-row: 2;
+    grid-template-rows: repeat(7, var(--celda));
+    grid-auto-flow: column;
+    row-gap: var(--hueco);
+  }
+
+  .cuadricula span {
+    border-radius: 3px;
+    background: var(--n0);
+    transition: background-color 0.9s ease var(--retraso, 0ms);
+  }
+  .cuadricula span.futuro { background: transparent; }
+
+  .revelada span[data-nivel="1"] { background: var(--n1); }
+  .revelada span[data-nivel="2"] { background: var(--n2); }
+  .revelada span[data-nivel="3"] { background: var(--n3); }
+  .revelada span[data-nivel="4"] { background: var(--n4); }
+
+  .leyenda {
+    grid-column: 2;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 0.5rem;
+  }
+  .leyenda i {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+  }
+  .leyenda span:first-child { margin-right: 0.35rem; }
+  .leyenda span:last-child  { margin-left: 0.35rem; }
+
+  /* ---------- Proyectos ---------- */
+
+  .lista {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .proyecto {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    gap: 0.35rem 2.5rem;
+    align-items: baseline;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .proyecto h3 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 650;
+    font-stretch: 112%;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .proyecto h3 a { text-decoration-color: transparent; }
+  .proyecto h3 a:hover { text-decoration-color: var(--papel); }
+
+  .proyecto .descripcion {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--niebla);
+  }
+  .proyecto .descripcion.vacia { font-style: italic; opacity: 0.8; }
+
+  .proyecto .meta {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--niebla);
+    white-space: nowrap;
+  }
+
+  .estado {
+    margin: 1.5rem 0 0;
+    color: var(--niebla);
+    max-width: 38rem;
+  }
+  .estado:empty { display: none; }
+
+  .todos {
+    display: inline-block;
+    margin-top: 1.75rem;
+  }
+
+  /* ---------- Pie ---------- */
+
+  footer {
+    padding-block: 3rem 4rem;
+    font-size: 0.9375rem;
+    color: var(--niebla);
+  }
+  footer p { margin: 0; }
+
+  /* ---------- Pantallas pequeñas ---------- */
+
+  @media (max-width: 60rem) {
+    .presenta { grid-template-columns: auto minmax(0, 1fr); }
+    .presenta.sin-avatar { grid-template-columns: minmax(0, 1fr); }
+    .enlaces { grid-column: 1 / -1; justify-self: start; text-align: left; }
+    .actividad { grid-template-columns: minmax(0, 1fr); }
+    .proyecto { grid-template-columns: minmax(0, 1fr); }
+    .proyecto .meta { justify-content: flex-start; margin-top: 0.4rem; }
+  }
+
+  @media (max-width: 34rem) {
+    body { font-size: 1.0625rem; }
+    .presenta, .presenta.sin-avatar { grid-template-columns: minmax(0, 1fr); }
+    .avatar { width: 5rem; height: 5rem; }
+    .bio { font-size: 1.1875rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cuadricula span { transition: none; }
+  }
+</style>
+</head>
+
+<!--
+  ✏️ PON TU USUARIO DE GITHUB AQUÍ ABAJO, en data-usuario.
+     Con eso la página carga sola tu avatar, tus repositorios y tu actividad.
+
+  Opcional: en data-destacados escribe nombres de repositorios separados por comas
+  para que salgan los primeros (por ejemplo: data-destacados="mi-app,mi-libreria").
+  Si lo dejas vacío, se ordenan por estrellas y por actualización reciente.
+-->
+<body data-usuario="nhc04" data-destacados="">
+
+<!-- Filtro que tiñe el avatar como una copia al cianotipo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="cianotipo" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.075 0.933"/>
+      <feFuncG type="table" tableValues="0.180 0.949"/>
+      <feFuncB type="table" tableValues="0.333 0.961"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<header class="portada envoltura">
+  <!-- ✏️ Tu nombre -->
+  <h1 class="nombre">Nelson Hermo Carnota</h1>
+
+  <div class="presenta">
+    <img class="avatar" alt="" width="104" height="104">
+
+    <!-- ✏️ Una o dos frases sobre ti -->
+    <p class="bio">
+      Ingeniero informático centrado en backend y con muchas ganas de aprender.
+      Busco mi primer empleo y puedo incorporarme ya.
+    </p>
+
+    <!-- ✏️ Tus enlaces. Copia una línea <li> para añadir otro (LinkedIn, blog, Mastodon…) -->
+    <ul class="enlaces">
+      <li><a data-enlace-github href="https://github.com/">GitHub</a></li>
+      <li><a href="mailto:nelsonhermocarnota@gmail.com">nelsonhermocarnota@gmail.com</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="envoltura">
+
+  <section class="actividad" aria-labelledby="t-actividad" hidden>
+    <div>
+      <h2 id="t-actividad">Actividad reciente</h2>
+      <p class="resumen" id="resumen"></p>
+    </div>
+
+    <div class="mapa" aria-hidden="true">
+      <div class="meses" id="meses"></div>
+      <div class="dias"><span>L</span><span></span><span>X</span><span></span><span>V</span><span></span><span>D</span></div>
+      <div class="cuadricula" id="cuadricula"></div>
+      <div class="leyenda">
+        <span>Menos</span>
+        <i style="background:var(--n0)"></i><i style="background:var(--n1)"></i><i style="background:var(--n2)"></i><i style="background:var(--n3)"></i><i style="background:var(--n4)"></i>
+        <span>Más</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="proyectos" aria-labelledby="t-proyectos">
+    <h2 id="t-proyectos">Proyectos</h2>
+    <ul class="lista" id="lista" aria-live="polite"></ul>
+    <p class="estado" id="estado">Cargando proyectos desde GitHub…</p>
+    <a class="todos" data-enlace-github data-sufijo="?tab=repositories" href="https://github.com/">Ver todos los repositorios en GitHub</a>
+  </section>
+
+</main>
+
+<footer class="envoltura">
+  <!-- ✏️ Tu nombre otra vez -->
+  <p>© <span id="anio">2026</span> Nelson Hermo Carnota. Publicado con GitHub Pages.</p>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const usuario = (document.body.dataset.usuario || "").trim();
+  const destacados = (document.body.dataset.destacados || "")
+    .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+  const MAX_PROYECTOS = 6;
+  const SEMANAS = 13;
+  const CACHE_MIN = 30;
+
+  const $ = sel => document.querySelector(sel);
+  $("#anio").textContent = new Date().getFullYear();
+
+  /* ---------- El nombre siempre cabe: primero estrecha la letra, luego la reduce ---------- */
+  const h1 = $(".nombre");
+  function ajustarNombre() {
+    h1.style.fontStretch = "";
+    h1.style.fontSize = "";
+    const desborda = () => h1.scrollWidth > h1.clientWidth + 1;
+    let ancho = 125;
+    while (desborda() && ancho > 75) {
+      ancho -= 5;
+      h1.style.fontStretch = ancho + "%";
+    }
+    let tam = parseFloat(getComputedStyle(h1).fontSize);
+    while (desborda() && tam > 22) {
+      tam *= 0.94;
+      h1.style.fontSize = tam + "px";
+    }
+  }
+  let pendiente = false;
+  addEventListener("resize", () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; ajustarNombre(); });
+  });
+  ajustarNombre();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarNombre);
+
+  const estado = $("#estado");
+  const avatar = $(".avatar");
+  const quitarAvatar = () => { avatar.remove(); $(".presenta").classList.add("sin-avatar"); };
+
+  if (!usuario) {
+    quitarAvatar();
+    estado.textContent = "Añade tu usuario de GitHub en data-usuario (etiqueta <body>) para mostrar tus proyectos.";
+    document.querySelectorAll("[data-enlace-github]").forEach(a => a.closest("li, .todos")?.remove());
+    return;
+  }
+
+  /* ---------- Enlaces y avatar ---------- */
+  document.querySelectorAll("[data-enlace-github]").forEach(a => {
+    a.href = `https://github.com/${encodeURIComponent(usuario)}${a.dataset.sufijo || ""}`;
+    if (!a.dataset.sufijo) a.textContent = `github.com/${usuario}`;
+  });
+
+  avatar.addEventListener("error", quitarAvatar);
+  avatar.src = `https://github.com/${encodeURIComponent(usuario)}.png?size=240`;
+
+  /* ---------- Utilidades ---------- */
+  const fmtDia = new Intl.DateTimeFormat("es", { day: "numeric", month: "long" });
+  const fmtMes = new Intl.DateTimeFormat("es", { month: "short" });
+  const fmtRel = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
+  const fmtNum = new Intl.NumberFormat("es");
+
+  const claveDia = d =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+  function haceCuanto(fechaISO) {
+    const seg = (new Date(fechaISO) - Date.now()) / 1000;
+    const tramos = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+    for (const [unidad, s] of tramos) {
+      if (Math.abs(seg) >= s) return fmtRel.format(Math.round(seg / s), unidad);
+    }
+    return "ahora mismo";
+  }
+
+  const plural = (n, uno, varios) => `${fmtNum.format(n)} ${n === 1 ? uno : varios}`;
+
+  function el(etiqueta, props = {}, hijos = []) {
+    const nodo = document.createElement(etiqueta);
+    Object.assign(nodo, props);
+    for (const h of [].concat(hijos)) if (h) nodo.append(h);
+    return nodo;
+  }
+
+  /* ---------- Caché local para no gastar el límite de la API ---------- */
+  const CLAVE = `portada-gh:${usuario.toLowerCase()}`;
+  function leerCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CLAVE));
+      if (c && Date.now() - c.t < CACHE_MIN * 60000) return c;
+    } catch (e) {}
+    return null;
+  }
+  function guardarCache(datos) {
+    try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), ...datos })); } catch (e) {}
+  }
+
+  async function api(ruta) {
+    const r = await fetch(`https://api.github.com${ruta}`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);
+    return r.json();
+  }
+
+  async function cargarRepos() {
+    const repos = await api(`/users/${encodeURIComponent(usuario)}/repos?per_page=100&sort=pushed`);
+    return repos.map(r => ({
+      nombre: r.name,
+      url: r.html_url,
+      descripcion: r.description,
+      lenguaje: r.language,
+      estrellas: r.stargazers_count,
+      actualizado: r.pushed_at,
+      sitio: r.homepage,
+      fork: r.fork,
+      archivado: r.archived
+    }));
+  }
+
+  async function cargarActividad() {
+    const paginas = await Promise.allSettled(
+      [1, 2, 3].map(p => api(`/users/${encodeURIComponent(usuario)}/events/public?per_page=100&page=${p}`))
+    );
+    const buenas = paginas.filter(p => p.status === "fulfilled").map(p => p.value);
+    if (!buenas.length) throw new Error("Sin datos de actividad");
+    const porDia = {};
+    for (const ev of buenas.flat()) {
+      const k = claveDia(new Date(ev.created_at));
+      const n = ev.type === "PushEvent" ? (ev.payload?.distinct_size || ev.payload?.size || 1) : 1;
+      porDia[k] = (porDia[k] || 0) + n;
+    }
+    return porDia;
+  }
+
+  /* ---------- Proyectos ---------- */
+  function pintarProyectos(repos) {
+    const lista = $("#lista");
+    const propio = `${usuario}.github.io`.toLowerCase();
+    let visibles = repos.filter(r => !r.fork && !r.archivado && r.nombre.toLowerCase() !== propio);
+
+    visibles.sort((a, b) => {
+      const ia = destacados.indexOf(a.nombre.toLowerCase());
+      const ib = destacados.indexOf(b.nombre.toLowerCase());
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 1e9 : ia) - (ib === -1 ? 1e9 : ib);
+      return (b.estrellas - a.estrellas) || (new Date(b.actualizado) - new Date(a.actualizado));
+    });
+    visibles = visibles.slice(0, MAX_PROYECTOS);
+
+    lista.replaceChildren();
+    if (!visibles.length) {
+      estado.textContent = "Todavía no hay repositorios públicos.";
+      return;
+    }
+    estado.textContent = "";
+
+    for (const r of visibles) {
+      const meta = el("p", { className: "meta" });
+      if (r.lenguaje) meta.append(el("span", { textContent: r.lenguaje }));
+      if (r.estrellas) meta.append(el("span", { textContent: plural(r.estrellas, "estrella", "estrellas") }));
+      if (r.actualizado) meta.append(el("span", { textContent: `Actualizado ${haceCuanto(r.actualizado)}` }));
+      if (r.sitio && /^https?:\/\//i.test(r.sitio)) {
+        meta.append(el("span", {}, el("a", { href: r.sitio, textContent: "Abrir sitio" })));
+      }
+
+      lista.append(el("li", { className: "proyecto" }, [
+        el("h3", {}, el("a", { href: r.url, textContent: r.nombre })),
+        el("p", {
+          className: "descripcion" + (r.descripcion ? "" : " vacia"),
+          textContent: r.descripcion || "Sin descripción."
+        }),
+        meta
+      ]));
+    }
+  }
+
+  /* ---------- Actividad ---------- */
+  function pintarActividad(porDia) {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const lunesOffset = (hoy.getDay() + 6) % 7;            // 0 = lunes
+    const inicio = new Date(hoy);
+    inicio.setDate(hoy.getDate() - lunesOffset - (SEMANAS - 1) * 7);
+
+    const dias = [];
+    for (let i = 0; i < SEMANAS * 7; i++) {
+      const d = new Date(inicio);
+      d.setDate(inicio.getDate() + i);
+      dias.push({ fecha: d, n: d <= hoy ? (porDia[claveDia(d)] || 0) : null });
+    }
+
+    const pasados = dias.filter(d => d.n !== null);
+    const max = Math.max(0, ...pasados.map(d => d.n));
+    const total = pasados.reduce((s, d) => s + d.n, 0);
+    const activos = pasados.filter(d => d.n > 0).length;
+
+    const cuadricula = $("#cuadricula");
+    const meses = $("#meses");
+    cuadricula.replaceChildren();
+    meses.replaceChildren();
+
+    // Etiquetas de mes: en la primera semana de cada mes (y en la primera columna si cabe)
+    const etiquetas = [];
+    for (let col = 0; col < SEMANAS; col++) {
+      const lunes = dias[col * 7].fecha;
+      const mesPrevio = col > 0 ? dias[(col - 1) * 7].fecha.getMonth() : -1;
+      if (lunes.getMonth() !== mesPrevio) etiquetas.push({ col, fecha: lunes });
+    }
+    if (etiquetas.length > 1 && etiquetas[1].col - etiquetas[0].col < 3) etiquetas.shift();
+    for (const { col, fecha } of etiquetas) {
+      const etiqueta = el("span", { textContent: fmtMes.format(fecha).replace(".", "") });
+      etiqueta.style.gridColumn = String(col + 1);
+      meses.append(etiqueta);
+    }
+
+    dias.forEach((d, i) => {
+      const col = Math.floor(i / 7);
+      const fila = i % 7;
+      const celda = document.createElement("span");
+      if (d.n === null) {
+        celda.className = "futuro";
+      } else {
+        const nivel = d.n === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((d.n / max) * 4)));
+        celda.dataset.nivel = nivel;
+        celda.title = `${d.n === 0 ? "Sin contribuciones" : plural(d.n, "contribución", "contribuciones")} el ${fmtDia.format(d.fecha)}`;
+        celda.style.setProperty("--retraso", `${col * 55 + fila * 30}ms`);
+      }
+      cuadricula.append(celda);
+    });
+
+    const resumen = $("#resumen");
+    if (!total) {
+      resumen.textContent = `No hay actividad pública en las últimas ${SEMANAS} semanas.`;
+    } else {
+      const mejor = pasados.reduce((a, b) => (b.n > a.n ? b : a));
+      resumen.replaceChildren(
+        el("strong", { textContent: plural(total, "contribución pública", "contribuciones públicas") }),
+        ` en las últimas ${SEMANAS} semanas, repartidas en ${plural(activos, "día", "días")}. `,
+        `El día con más actividad fue el ${fmtDia.format(mejor.fecha)}, con ${fmtNum.format(mejor.n)}.`
+      );
+    }
+
+    const seccion = $(".actividad");
+    seccion.hidden = false;
+
+    // Un único momento animado: la cuadrícula "se revela" como una copia al sol
+    const mapa = $(".mapa");
+    const revelar = () => requestAnimationFrame(() => requestAnimationFrame(() => cuadricula.classList.add("revelada")));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entradas => {
+        if (entradas.some(e => e.isIntersecting)) { revelar(); io.disconnect(); }
+      }, { threshold: 0.35 });
+      io.observe(mapa);
+    } else {
+      revelar();
+    }
+  }
+
+  /* ---------- Arranque ---------- */
+  (async () => {
+    const cache = leerCache();
+    let repos = cache?.repos;
+    let actividad = cache?.actividad;
+
+    if (!repos || !actividad) {
+      const [r, a] = await Promise.allSettled([cargarRepos(), cargarActividad()]);
+      repos = r.status === "fulfilled" ? r.value : null;
+      actividad = a.status === "fulfilled" ? a.value : null;
+      if (repos && actividad) guardarCache({ repos, actividad });
+    }
+
+    if (repos) {
+      pintarProyectos(repos);
+    } else {
+      estado.textContent = "No se pudieron cargar los proyectos desde GitHub en este momento. Puedes verlos directamente en el perfil.";
+    }
+    if (actividad) pintarActividad(actividad);
+  })();
+})();
+</script>
+</body>
+</html>
