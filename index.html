@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- ✏️ Cambia "Tu Nombre" por tu nombre en estas dos líneas -->
 <title>Nelson Hermo Carnota</title>
 <meta name="description" content="Página personal de Nelson Hermo Carnota, ingeniero informático: proyectos y contacto.">
 
@@ -16,8 +15,8 @@
 
 <style>
   :root {
-    --cianotipo: #1D4275;   /* fondo: el azul de una copia al cianotipo */
-    --tinta:     #132E55;   /* sombras del avatar */
+    --cianotipo: #1D4275;   /* fondo */
+    --tinta:     #132E55;   /* tonos oscuros del avatar */
     --papel:     #EEF2F5;   /* texto principal */
     --niebla:    #A8BCD7;   /* texto secundario */
     --linea:     rgba(238, 242, 245, 0.18);
@@ -223,17 +222,9 @@
 </style>
 </head>
 
-<!--
-  ✏️ PON TU USUARIO DE GITHUB AQUÍ ABAJO, en data-usuario.
-     Con eso la página carga sola tu avatar y tus repositorios.
-
-  Opcional: en data-destacados escribe nombres de repositorios separados por comas
-  para que salgan los primeros (por ejemplo: data-destacados="mi-app,mi-libreria").
-  Si lo dejas vacío, se ordenan por estrellas y por actualización reciente.
--->
 <body data-usuario="nhc04" data-destacados="">
 
-<!-- Filtro que tiñe el avatar como una copia al cianotipo -->
+<!-- Filtro de color del avatar -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <filter id="cianotipo" color-interpolation-filters="sRGB">
     <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
@@ -246,19 +237,16 @@
 </svg>
 
 <header class="portada envoltura">
-  <!-- ✏️ Tu nombre -->
   <h1 class="nombre">Nelson Hermo Carnota</h1>
 
   <div class="presenta">
     <img class="avatar" alt="" width="104" height="104">
 
-    <!-- ✏️ Una o dos frases sobre ti -->
     <p class="bio">
       Ingeniero informático centrado en backend y con muchas ganas de aprender.
       Busco mi primer empleo y puedo incorporarme ya.
     </p>
 
-    <!-- ✏️ Tus enlaces. Copia una línea <li> para añadir otro (LinkedIn, blog, Mastodon…) -->
     <ul class="enlaces">
       <li><a data-enlace-github href="https://github.com/">GitHub</a></li>
       <li><a href="mailto:nelsonhermocarnota@gmail.com">nelsonhermocarnota@gmail.com</a></li>
@@ -278,7 +266,6 @@
 </main>
 
 <footer class="envoltura">
-  <!-- ✏️ Tu nombre otra vez -->
   <p>© <span id="anio">2026</span> Nelson Hermo Carnota. Publicado con GitHub Pages.</p>
 </footer>
 
@@ -295,7 +282,7 @@
   const $ = sel => document.querySelector(sel);
   $("#anio").textContent = new Date().getFullYear();
 
-  /* ---------- El nombre siempre cabe: primero estrecha la letra, luego la reduce ---------- */
+  /* ---------- Ajuste del nombre al ancho ---------- */
   const h1 = $(".nombre");
   function ajustarNombre() {
     h1.style.fontStretch = "";
@@ -327,7 +314,6 @@
 
   if (!usuario) {
     quitarAvatar();
-    estado.textContent = "Añade tu usuario de GitHub en data-usuario (etiqueta <body>) para mostrar tus proyectos.";
     document.querySelectorAll("[data-enlace-github]").forEach(a => a.closest("li, .todos")?.remove());
     return;
   }
@@ -363,7 +349,7 @@
     return nodo;
   }
 
-  /* ---------- Caché local para no gastar el límite de la API ---------- */
+  /* ---------- Caché local ---------- */
   const CLAVE = `portada-gh-v2:${usuario.toLowerCase()}`;
   function leerCache() {
     try {
