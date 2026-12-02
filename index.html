@@ -6,7 +6,7 @@
 
 <!-- ✏️ Cambia "Tu Nombre" por tu nombre en estas dos líneas -->
 <title>Nelson Hermo Carnota</title>
-<meta name="description" content="Página personal de Nelson Hermo Carnota, ingeniero informático: proyectos, actividad en GitHub y contacto.">
+<meta name="description" content="Página personal de Nelson Hermo Carnota, ingeniero informático: proyectos y contacto.">
 
 <meta name="theme-color" content="#1D4275">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231D4275'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23A3C1E6'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23EEF2F5'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%233A68A6'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%236390CB'/%3E%3C/svg%3E">
@@ -22,17 +22,9 @@
     --niebla:    #A8BCD7;   /* texto secundario */
     --linea:     rgba(238, 242, 245, 0.18);
 
-    /* niveles de actividad: cuanta más luz, más actividad */
-    --n0: #244C83;
-    --n1: #3A68A6;
-    --n2: #6390CB;
-    --n3: #A3C1E6;
-    --n4: #EEF2F5;
 
     --ancho: 72rem;
     --margen: clamp(1.25rem, 5vw, 4rem);
-    --hueco: 6px;
-    --celda: min(2.6rem, calc((100vw - 2 * var(--margen) - 1.75rem - 12 * var(--hueco)) / 13));
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -83,10 +75,10 @@
 
   .nombre {
     margin: 0;
-    font-size: clamp(3.25rem, 15vw, 10.5rem);
-    font-weight: 800;
+    font-size: clamp(2.5rem, 9vw, 5.25rem);
+    font-weight: 750;
     font-stretch: 125%;
-    line-height: 0.86;
+    line-height: 0.95;
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
@@ -142,88 +134,6 @@
   }
 
   .secundario { color: var(--niebla); }
-
-  /* ---------- Actividad ---------- */
-
-  .actividad {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2rem 4rem;
-    align-items: start;
-  }
-  .actividad[hidden] { display: none; }
-
-  .resumen {
-    margin: 0;
-    max-width: 26rem;
-    color: var(--niebla);
-  }
-  .resumen strong { color: var(--papel); font-weight: 600; }
-
-  .mapa {
-    display: grid;
-    grid-template-columns: 1.25rem auto;
-    grid-template-rows: auto auto auto;
-    column-gap: 0.5rem;
-    row-gap: 0.5rem;
-    font-size: 0.8125rem;
-    line-height: 1;
-    color: var(--niebla);
-  }
-
-  .meses, .cuadricula {
-    grid-column: 2;
-    display: grid;
-    grid-template-columns: repeat(13, var(--celda));
-    column-gap: var(--hueco);
-  }
-  .meses { grid-row: 1; }
-  .meses span { white-space: nowrap; }
-
-  .dias {
-    grid-column: 1;
-    grid-row: 2;
-    display: grid;
-    grid-template-rows: repeat(7, var(--celda));
-    row-gap: var(--hueco);
-    align-items: center;
-  }
-
-  .cuadricula {
-    grid-row: 2;
-    grid-template-rows: repeat(7, var(--celda));
-    grid-auto-flow: column;
-    row-gap: var(--hueco);
-  }
-
-  .cuadricula span {
-    border-radius: 3px;
-    background: var(--n0);
-    transition: background-color 0.9s ease var(--retraso, 0ms);
-  }
-  .cuadricula span.futuro { background: transparent; }
-
-  .revelada span[data-nivel="1"] { background: var(--n1); }
-  .revelada span[data-nivel="2"] { background: var(--n2); }
-  .revelada span[data-nivel="3"] { background: var(--n3); }
-  .revelada span[data-nivel="4"] { background: var(--n4); }
-
-  .leyenda {
-    grid-column: 2;
-    grid-row: 3;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-    margin-top: 0.5rem;
-  }
-  .leyenda i {
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 2px;
-  }
-  .leyenda span:first-child { margin-right: 0.35rem; }
-  .leyenda span:last-child  { margin-left: 0.35rem; }
 
   /* ---------- Proyectos ---------- */
 
@@ -299,7 +209,6 @@
     .presenta { grid-template-columns: auto minmax(0, 1fr); }
     .presenta.sin-avatar { grid-template-columns: minmax(0, 1fr); }
     .enlaces { grid-column: 1 / -1; justify-self: start; text-align: left; }
-    .actividad { grid-template-columns: minmax(0, 1fr); }
     .proyecto { grid-template-columns: minmax(0, 1fr); }
     .proyecto .meta { justify-content: flex-start; margin-top: 0.4rem; }
   }
@@ -311,15 +220,12 @@
     .bio { font-size: 1.1875rem; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .cuadricula span { transition: none; }
-  }
 </style>
 </head>
 
 <!--
   ✏️ PON TU USUARIO DE GITHUB AQUÍ ABAJO, en data-usuario.
-     Con eso la página carga sola tu avatar, tus repositorios y tu actividad.
+     Con eso la página carga sola tu avatar y tus repositorios.
 
   Opcional: en data-destacados escribe nombres de repositorios separados por comas
   para que salgan los primeros (por ejemplo: data-destacados="mi-app,mi-libreria").
@@ -362,24 +268,6 @@
 
 <main class="envoltura">
 
-  <section class="actividad" aria-labelledby="t-actividad" hidden>
-    <div>
-      <h2 id="t-actividad">Actividad reciente</h2>
-      <p class="resumen" id="resumen"></p>
-    </div>
-
-    <div class="mapa" aria-hidden="true">
-      <div class="meses" id="meses"></div>
-      <div class="dias"><span>L</span><span></span><span>X</span><span></span><span>V</span><span></span><span>D</span></div>
-      <div class="cuadricula" id="cuadricula"></div>
-      <div class="leyenda">
-        <span>Menos</span>
-        <i style="background:var(--n0)"></i><i style="background:var(--n1)"></i><i style="background:var(--n2)"></i><i style="background:var(--n3)"></i><i style="background:var(--n4)"></i>
-        <span>Más</span>
-      </div>
-    </div>
-  </section>
-
   <section class="proyectos" aria-labelledby="t-proyectos">
     <h2 id="t-proyectos">Proyectos</h2>
     <ul class="lista" id="lista" aria-live="polite"></ul>
@@ -402,7 +290,6 @@
   const destacados = (document.body.dataset.destacados || "")
     .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
   const MAX_PROYECTOS = 6;
-  const SEMANAS = 13;
   const CACHE_MIN = 30;
 
   const $ = sel => document.querySelector(sel);
@@ -455,13 +342,8 @@
   avatar.src = `https://github.com/${encodeURIComponent(usuario)}.png?size=240`;
 
   /* ---------- Utilidades ---------- */
-  const fmtDia = new Intl.DateTimeFormat("es", { day: "numeric", month: "long" });
-  const fmtMes = new Intl.DateTimeFormat("es", { month: "short" });
   const fmtRel = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
   const fmtNum = new Intl.NumberFormat("es");
-
-  const claveDia = d =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
   function haceCuanto(fechaISO) {
     const seg = (new Date(fechaISO) - Date.now()) / 1000;
@@ -482,7 +364,7 @@
   }
 
   /* ---------- Caché local para no gastar el límite de la API ---------- */
-  const CLAVE = `portada-gh:${usuario.toLowerCase()}`;
+  const CLAVE = `portada-gh-v2:${usuario.toLowerCase()}`;
   function leerCache() {
     try {
       const c = JSON.parse(localStorage.getItem(CLAVE));
@@ -513,21 +395,6 @@
       fork: r.fork,
       archivado: r.archived
     }));
-  }
-
-  async function cargarActividad() {
-    const paginas = await Promise.allSettled(
-      [1, 2, 3].map(p => api(`/users/${encodeURIComponent(usuario)}/events/public?per_page=100&page=${p}`))
-    );
-    const buenas = paginas.filter(p => p.status === "fulfilled").map(p => p.value);
-    if (!buenas.length) throw new Error("Sin datos de actividad");
-    const porDia = {};
-    for (const ev of buenas.flat()) {
-      const k = claveDia(new Date(ev.created_at));
-      const n = ev.type === "PushEvent" ? (ev.payload?.distinct_size || ev.payload?.size || 1) : 1;
-      porDia[k] = (porDia[k] || 0) + n;
-    }
-    return porDia;
   }
 
   /* ---------- Proyectos ---------- */
@@ -571,107 +438,22 @@
     }
   }
 
-  /* ---------- Actividad ---------- */
-  function pintarActividad(porDia) {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const lunesOffset = (hoy.getDay() + 6) % 7;            // 0 = lunes
-    const inicio = new Date(hoy);
-    inicio.setDate(hoy.getDate() - lunesOffset - (SEMANAS - 1) * 7);
-
-    const dias = [];
-    for (let i = 0; i < SEMANAS * 7; i++) {
-      const d = new Date(inicio);
-      d.setDate(inicio.getDate() + i);
-      dias.push({ fecha: d, n: d <= hoy ? (porDia[claveDia(d)] || 0) : null });
-    }
-
-    const pasados = dias.filter(d => d.n !== null);
-    const max = Math.max(0, ...pasados.map(d => d.n));
-    const total = pasados.reduce((s, d) => s + d.n, 0);
-    const activos = pasados.filter(d => d.n > 0).length;
-
-    const cuadricula = $("#cuadricula");
-    const meses = $("#meses");
-    cuadricula.replaceChildren();
-    meses.replaceChildren();
-
-    // Etiquetas de mes: en la primera semana de cada mes (y en la primera columna si cabe)
-    const etiquetas = [];
-    for (let col = 0; col < SEMANAS; col++) {
-      const lunes = dias[col * 7].fecha;
-      const mesPrevio = col > 0 ? dias[(col - 1) * 7].fecha.getMonth() : -1;
-      if (lunes.getMonth() !== mesPrevio) etiquetas.push({ col, fecha: lunes });
-    }
-    if (etiquetas.length > 1 && etiquetas[1].col - etiquetas[0].col < 3) etiquetas.shift();
-    for (const { col, fecha } of etiquetas) {
-      const etiqueta = el("span", { textContent: fmtMes.format(fecha).replace(".", "") });
-      etiqueta.style.gridColumn = String(col + 1);
-      meses.append(etiqueta);
-    }
-
-    dias.forEach((d, i) => {
-      const col = Math.floor(i / 7);
-      const fila = i % 7;
-      const celda = document.createElement("span");
-      if (d.n === null) {
-        celda.className = "futuro";
-      } else {
-        const nivel = d.n === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((d.n / max) * 4)));
-        celda.dataset.nivel = nivel;
-        celda.title = `${d.n === 0 ? "Sin contribuciones" : plural(d.n, "contribución", "contribuciones")} el ${fmtDia.format(d.fecha)}`;
-        celda.style.setProperty("--retraso", `${col * 55 + fila * 30}ms`);
-      }
-      cuadricula.append(celda);
-    });
-
-    const resumen = $("#resumen");
-    if (!total) {
-      resumen.textContent = `No hay actividad pública en las últimas ${SEMANAS} semanas.`;
-    } else {
-      const mejor = pasados.reduce((a, b) => (b.n > a.n ? b : a));
-      resumen.replaceChildren(
-        el("strong", { textContent: plural(total, "contribución pública", "contribuciones públicas") }),
-        ` en las últimas ${SEMANAS} semanas, repartidas en ${plural(activos, "día", "días")}. `,
-        `El día con más actividad fue el ${fmtDia.format(mejor.fecha)}, con ${fmtNum.format(mejor.n)}.`
-      );
-    }
-
-    const seccion = $(".actividad");
-    seccion.hidden = false;
-
-    // Un único momento animado: la cuadrícula "se revela" como una copia al sol
-    const mapa = $(".mapa");
-    const revelar = () => requestAnimationFrame(() => requestAnimationFrame(() => cuadricula.classList.add("revelada")));
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(entradas => {
-        if (entradas.some(e => e.isIntersecting)) { revelar(); io.disconnect(); }
-      }, { threshold: 0.35 });
-      io.observe(mapa);
-    } else {
-      revelar();
-    }
-  }
-
   /* ---------- Arranque ---------- */
   (async () => {
-    const cache = leerCache();
-    let repos = cache?.repos;
-    let actividad = cache?.actividad;
-
-    if (!repos || !actividad) {
-      const [r, a] = await Promise.allSettled([cargarRepos(), cargarActividad()]);
-      repos = r.status === "fulfilled" ? r.value : null;
-      actividad = a.status === "fulfilled" ? a.value : null;
-      if (repos && actividad) guardarCache({ repos, actividad });
+    let repos = leerCache()?.repos;
+    if (!repos) {
+      try {
+        repos = await cargarRepos();
+        guardarCache({ repos });
+      } catch (e) {
+        repos = null;
+      }
     }
-
     if (repos) {
       pintarProyectos(repos);
     } else {
       estado.textContent = "No se pudieron cargar los proyectos desde GitHub en este momento. Puedes verlos directamente en el perfil.";
     }
-    if (actividad) pintarActividad(actividad);
   })();
 })();
 </script>
