@@ -145,7 +145,8 @@
 
   .proyecto {
     display: grid;
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    align-content: start;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
     gap: 0.35rem 2.5rem;
     align-items: baseline;
     padding-block: 1.35rem;
@@ -153,6 +154,7 @@
   }
 
   .proyecto h3 {
+    grid-row: span 2;
     margin: 0;
     font-size: 1.375rem;
     font-weight: 650;
@@ -174,12 +176,14 @@
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    grid-column: 2;
     gap: 0.25rem 1.25rem;
     font-size: 0.9375rem;
     color: var(--niebla);
     white-space: nowrap;
   }
+
+  .proyecto .meta .en-vivo { color: var(--papel); font-weight: 600; }
 
   .estado {
     margin: 1.5rem 0 0;
@@ -209,7 +213,8 @@
     .presenta.sin-avatar { grid-template-columns: minmax(0, 1fr); }
     .enlaces { grid-column: 1 / -1; justify-self: start; text-align: left; }
     .proyecto { grid-template-columns: minmax(0, 1fr); }
-    .proyecto .meta { justify-content: flex-start; margin-top: 0.4rem; }
+    .proyecto h3 { grid-row: auto; }
+    .proyecto .meta { grid-column: 1; margin-top: 0.4rem; }
   }
 
   @media (max-width: 34rem) {
@@ -350,7 +355,7 @@
   }
 
   /* ---------- Caché local ---------- */
-  const CLAVE = `portada-gh-v2:${usuario.toLowerCase()}`;
+  const CLAVE = `portada-gh-v3:${usuario.toLowerCase()}`;
   function leerCache() {
     try {
       const c = JSON.parse(localStorage.getItem(CLAVE));
@@ -377,7 +382,8 @@
       lenguaje: r.language,
       estrellas: r.stargazers_count,
       actualizado: r.pushed_at,
-      sitio: r.homepage,
+      sitio: (r.homepage && /^https?:\/\//i.test(r.homepage)) ? r.homepage
+           : r.has_pages ? `https://${usuario.toLowerCase()}.github.io/${r.name}/` : null,
       fork: r.fork,
       archivado: r.archived
     }));
@@ -409,8 +415,8 @@
       if (r.lenguaje) meta.append(el("span", { textContent: r.lenguaje }));
       if (r.estrellas) meta.append(el("span", { textContent: plural(r.estrellas, "estrella", "estrellas") }));
       if (r.actualizado) meta.append(el("span", { textContent: `Actualizado ${haceCuanto(r.actualizado)}` }));
-      if (r.sitio && /^https?:\/\//i.test(r.sitio)) {
-        meta.append(el("span", {}, el("a", { href: r.sitio, textContent: "Abrir sitio" })));
+      if (r.sitio) {
+        meta.append(el("span", {}, el("a", { className: "en-vivo", href: r.sitio, textContent: "Ver funcionando" })));
       }
 
       lista.append(el("li", { className: "proyecto" }, [
